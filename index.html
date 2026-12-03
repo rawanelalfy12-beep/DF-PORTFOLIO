@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Forensics Portfolio | Rawan Osama Elalfy</title>
+<meta name="description" content="Digital Forensics course portfolio: NICE Framework, laboratory instruction, incident investigation and NIST SP 800-88 media sanitization.">
+<style>
+:root{--bg:#0a1020;--panel:#111a2e;--line:#22304d;--text:#e6edf7;--mute:#97a6c0;--cy:#22d3ee;--bl:#4c8dff;--am:#f5b84b;--ok:#34d3a0}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--cy)}a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap;min-height:54px}
+nav b{margin-right:auto;font-size:15px}nav a{color:var(--mute);text-decoration:none;font-size:14px}nav a:hover{color:var(--cy)}
+.hero{padding:72px 0 56px;background:radial-gradient(900px 380px at 85% -10%,rgba(76,141,255,.22),transparent),linear-gradient(transparent 95%,rgba(34,211,238,.06) 96%) 0 0/100% 34px}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+.hero p{max-width:640px;color:var(--mute);font-size:18px;margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}.meta span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--mute)}
+.btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:600;text-decoration:none;margin:0 10px 10px 0}
+.btn.p{background:linear-gradient(135deg,var(--bl),var(--cy));color:#04101f}.btn.s{border:1px solid var(--line);color:var(--text)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;margin:0 0 8px;letter-spacing:-.01em}.lead{color:var(--mute);max-width:680px;margin:0 0 28px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.card h3{margin:10px 0 6px;font-size:18px;line-height:1.3}.card p{color:var(--mute);margin:0 0 14px;font-size:15px}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(34,211,238,.1);color:var(--cy)}
+.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;justify-content:space-between;align-items:center}.num{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;border:1px solid;margin:0 6px 6px 0}
+.ok{color:var(--ok);border-color:rgba(52,211,160,.5)}.pend{color:var(--am);border-color:rgba(245,184,75,.5)}
+.act{margin-bottom:16px}.act summary{cursor:pointer;list-style:none;padding:20px 22px;display:flex;gap:14px;align-items:center}
+.act summary::-webkit-details-marker{display:none}.act summary h3{margin:0;font-size:18px;flex:1}
+.act summary:after{content:"+";font-size:24px;color:var(--cy);transition:transform .2s}.act[open] summary:after{transform:rotate(45deg)}
+.act .body{padding:0 22px 22px;border-top:1px solid var(--line)}.body h4{margin:20px 0 6px;font-size:15px;color:var(--cy)}
+.body ul{margin:0;padding-left:20px;color:var(--mute);font-size:15px}.body li{margin-bottom:4px}
+.act{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0}
+.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cols2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.note{border-left:3px solid var(--am);background:rgba(245,184,75,.07);padding:12px 16px;border-radius:0 10px 10px 0;color:var(--text);font-size:15px;margin:18px 0 0}
+.doc{display:flex;flex-direction:column;gap:6px}.doc .btn{margin:8px 0 0;align-self:flex-start;padding:8px 16px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}ol.refs{color:var(--mute);font-size:14.5px;padding-left:22px}ol.refs li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:14px}
+.hero .wrap{animation:in .7s ease both}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>DF Portfolio</b><a href="#about">About</a><a href="#skills">Skills</a><a href="#activities">Activities</a><a href="#documents">Reports</a><a href="#outcomes">Outcomes</a><a href="#status">Pending work</a><a href="#references">References</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>Digital Forensics Portfolio</h1>
+<p>Four handbook activities covering professional competencies, laboratory design, incident investigation and secure media sanitization.</p>
+<p>Written from public sources and standards. Practical work that has not been performed is labelled <b>Pending</b> throughout.</p>
+<div class="meta"><span>Rawan Osama Elalfy</span><span>Faculty of Artificial Intelligence</span><span>Cybersecurity Department</span><span>Course: Digital Forensics</span><span>Instructor: Ali Allam</span></div>
+<a class="btn p" href="#activities">View activities</a><a class="btn s" href="#documents">Explore my work</a>
+</div></header>
+
+<section id="about"><div class="wrap">
+<h2>About</h2>
+<p class="lead">I am a student in the Cybersecurity Department, Faculty of Artificial Intelligence, taking the Digital Forensics course. This portfolio is my submission for the course's Student Activity Handbook.</p>
+<div class="cols">
+<div class="card"><h3>Learning focus</h3><p>Preserving digital evidence and its integrity, structured investigation, evidence-based reporting, and applying recognised standards (NICE Framework, NIST SP 800-88).</p></div>
+<div class="card"><h3>Working approach</h3><p>Each activity separates verified facts, reported claims, assumptions and recommendations, and does not state conclusions the evidence cannot support.</p></div>
+<div class="card"><h3>Submission mode</h3><p>Individual. The handbook allows teams for Activities 2 to 4; each report notes it was adapted to one student.</p></div>
+</div></div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Skills and competencies</h2>
+<p class="lead">Kept separate on purpose: what I have studied and documented, and what I have yet to practise.</p>
+<div class="cols2">
+<div class="card"><h3>Theoretical knowledge (documented)</h3><ul style="color:var(--mute);padding-left:20px;margin:0">
+<li>NICE work roles and KST statements for forensics roles</li><li>Chain of custody, evidence integrity and admissibility concepts</li>
+<li>Source evaluation and reliability rating</li><li>Incident timeline and hypothesis analysis</li>
+<li>NIST SP 800-88 Rev. 2: Clear, Purge, Destroy, verification and validation</li><li>Design of a disk and file-system forensics lab procedure</li></ul></div>
+<div class="card"><h3>Practical experience (not yet evidenced)</h3><ul style="color:var(--mute);padding-left:20px;margin:0">
+<li>Autopsy, The Sleuth Kit and hashing: procedure written, <b>not executed</b></li><li>Media sanitization: procedure proposed, <b>not performed</b></li>
+<li>No screenshots, command logs or peer-test results exist yet</li><li>Competency self-assessment: <b>Pending</b></li></ul>
+<p class="note" style="margin-top:14px">No practical expertise is claimed on this site.</p></div>
+</div></div></section>
+
+<section id="activities"><div class="wrap">
+<h2>Activities</h2>
+<p class="lead">Select an activity to see its handbook sections and exactly what is complete and what is pending.</p>
+
+<details class="act"><summary><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 7h4M17 11h4"/></svg></span><h3>Activity 1: Digital Forensics Workforce (NICE Framework)</h3><span class="tag ok">Report complete</span><span class="tag pend">Self-assessment pending</span></summary><div class="body">
+<h4>Included in the report</h4><ul><li>Introduction and NICE overview, including Competency Areas reviewed on NICCS</li>
+<li>Three work roles: Digital Forensics (PD-WRL-002), Digital Evidence Analysis (IN-WRL-002), Incident Response (PD-WRL-003, marked adjacent)</li>
+<li>Knowledge, Skills and Tasks analysis with official IDs, Competency Mapping Matrix and Professional Responsibilities Mapping</li>
+<li>Competency gap analysis, conclusions, recommendations and 11 references</li></ul>
+<div class="note"><b>Pending / unverified:</b> personal 0 to 3 self-ratings and evidence; the IN-FOR-002 to PD-WRL-002 mapping and three Competency Area name pairings are UNVERIFIED; certifications are recommendations only. The report is 4 pages (handbook: about 5 to 7). The presentation file was not in the uploaded package.</div>
+<p><a class="btn p" href="reports/Activity1_Report_Public.pdf">Open full report (PDF)</a></p></div></details>
+
+<details class="act"><summary><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3M8 3h8"/></svg></span><h3>Activity 2: Digital Forensics Laboratory Instruction</h3><span class="tag ok">Manual written</span><span class="tag pend">Execution pending</span></summary><div class="body">
+<h4>Included in the report</h4><ul><li>Topic: Disk and File System Forensics (possible copying of confidential files to external storage)</li>
+<li>All 14 handbook sections: overview, objectives, scenario, requirements, workflow diagram, evidence description (NIST CFReDS Data Leakage Case), configuration, 11-step procedure, analysis guidance, verification, troubleshooting, references, appendices</li>
+<li>Screenshot capture list SC-1 to SC-10, peer-testing template and a 3-minute demonstration script</li></ul>
+<div class="note"><b>Pending:</b> the laboratory has <b>not</b> been executed. No screenshots, command outputs, findings, peer test or demonstration video exist. Dataset terms of use and tool versions are not yet recorded. The report is 5 pages (handbook: 10 to 15).</div>
+<p><a class="btn p" href="reports/Activity2_Report_Public.pdf">Open full report (PDF)</a></p></div></details>
+
+<details class="act"><summary><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><h3>Activity 3: Investigation of Advertisements Displayed in 6th of October District</h3><span class="tag ok">Public-source research complete</span><span class="tag pend">No forensic evidence</span></summary><div class="body">
+<h4>Included in the report</h4><ul><li>Incident background, 14-source register (S01 to S14) with URLs, access dates and reliability; S09 not retrieved</li>
+<li>Classification of information: official-attributed, third-party, assumptions, unavailable, confirmed</li>
+<li>Incident classification, evidence identification, acquisition plan (E-01 to E-08), chain-of-custody template, timeline with confidence levels</li>
+<li>Seven hypotheses (none confirmed), findings, limitations, security recommendations, references</li></ul>
+<div class="note"><b>Verified vs unverified:</b> reports agree the incident occurred on 29 October 2026 near Sheikh Zayed, Giza. The Interior Ministry attribution comes via media; the original statement was not accessed. The "6th of October District" label is not named in the sources and is unverified. Attacker claims are unverified. No source copies, hashes or custody entries exist yet. Report is 7 pages (handbook: 12 to 18).</div>
+<p><a class="btn p" href="reports/Activity3_Report_Public.pdf">Open full report (PDF)</a></p></div></details>
+
+<details class="act"><summary><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 8 8 8M16 8l-8 8"/></svg></span><h3>Activity 4: Storage Media Sanitization (NIST SP 800-88)</h3><span class="tag ok">Written report complete</span><span class="tag pend">Practical work pending</span></summary><div class="body">
+<h4>Included in the report</h4><ul><li>Review of NIST SP 800-88 Rev. 2 (September 2025), media categories, Clear / Purge / Destroy comparison with limitations, cryptographic erase</li>
+<li>HDD, SSD and USB comparison, classification matrix and decision matrix with justification</li>
+<li>Proposed procedure (instructor-approved media only), verification and validation method, certificate template with all 16 fields</li></ul>
+<div class="note"><b>Pending:</b> no sanitization has been performed. Device manufacturer, model, serial number, capacity, screenshots, logs, verification results, validation decision, certificate values and instructor approval are all <b>PENDING</b> and none has been invented. IEEE 2883 was cited by NIST but not accessed. Report is 5 pages (handbook: 8 to 12).</div>
+<p><a class="btn p" href="reports/Activity4_Report_Public.pdf">Open full report (PDF)</a></p></div></details>
+</div></section>
+
+<section id="documents"><div class="wrap">
+<h2>Reports and downloads</h2>
+<p class="lead">The complete academic reports, unabridged. The public copies omit the student ID from the cover table.</p>
+<div class="grid">
+<div class="card doc"><span class="num">Activity 1 · 4 pages</span><h3>Digital Forensics Workforce Analysis Based on NICE</h3><a class="btn s" href="reports/Activity1_Report_Public.pdf" download>Download PDF</a></div>
+<div class="card doc"><span class="num">Activity 2 · 5 pages</span><h3>Digital Forensics Laboratory Instruction</h3><a class="btn s" href="reports/Activity2_Report_Public.pdf" download>Download PDF</a></div>
+<div class="card doc"><span class="num">Activity 3 · 7 pages</span><h3>Digital Forensic Investigation of the 6th of October District Advertising Incident</h3><a class="btn s" href="reports/Activity3_Report_Public.pdf" download>Download PDF</a></div>
+<div class="card doc"><span class="num">Activity 4 · 5 pages</span><h3>Storage Media Sanitization Based on NIST SP 800-88</h3><a class="btn s" href="reports/Activity4_Report_Public.pdf" download>Download PDF</a></div>
+</div>
+<p class="note">Presentations for Activities 1 and 3 are required by the handbook. They were not in the uploaded package, so no link is shown. Add them to <code>reports/</code> and link them here.</p>
+</div></section>
+
+<section id="outcomes"><div class="wrap">
+<h2>Learning outcomes</h2>
+<p class="lead">Handbook general outcomes (section 1.3) and where this portfolio currently demonstrates them.</p>
+<div class="card scroll"><table><thead><tr><th>Outcome</th><th>Evidence</th><th>Status</th></tr></thead><tbody>
+<tr><td>1. Identify professional roles and competencies</td><td>Activity 1</td><td><span class="tag ok">Demonstrated in writing</span></td></tr>
+<tr><td>2. Design and document laboratory procedures</td><td>Activity 2 manual</td><td><span class="tag ok">Designed</span><span class="tag pend">Not executed</span></td></tr>
+<tr><td>3. Identify, preserve, analyse and document potential evidence</td><td>Activity 3 plan and register</td><td><span class="tag ok">Planned</span><span class="tag pend">No evidence collected</span></td></tr>
+<tr><td>4. Apply recognised standards</td><td>NICE; NIST SP 800-88 Rev. 2</td><td><span class="tag ok">Applied in analysis</span></td></tr>
+<tr><td>5. Prepare technical reports with evidence</td><td>Four reports</td><td><span class="tag pend">Partial: practical evidence pending</span></td></tr>
+<tr><td>6. Professional, ethical and legal awareness</td><td>Public-source only; approved media only</td><td><span class="tag ok">Reflected in method</span></td></tr>
+</tbody></table></div>
+<h2 style="margin-top:40px;font-size:24px">Professional development</h2>
+<p class="lead" style="margin-bottom:0">Planned next steps from the Activity 1 gap analysis: hands-on practice with Autopsy, The Sleuth Kit and SIFT; then review certification options such as GIAC GCFE or GCFA, EnCE and CHFI with their issuers. These are recommendations, not held qualifications.</p>
+</div></section>
+
+<section id="status"><div class="wrap">
+<h2>Pending work</h2>
+<p class="lead">Items that require the student's own participation. Nothing here is marked complete until it is done.</p>
+<div class="cols">
+<div class="card"><h3>Activity 1</h3><p>Complete the self-assessment; present the slides; confirm the three UNVERIFIED items if possible.</p></div>
+<div class="card"><h3>Activity 2</h3><p>Run the lab, capture SC-1 to SC-10, record outputs, run the peer test, record the demonstration.</p></div>
+<div class="card"><h3>Activity 3</h3><p>Save the public sources with hashes, try to locate the original ministry statement (S09).</p></div>
+<div class="card"><h3>Activity 4</h3><p>Obtain instructor-approved media, perform the procedure, complete and sign the 16-field record.</p></div>
+</div></div></section>
+
+<section id="references"><div class="wrap">
+<h2>References</h2>
+<p class="lead">Primary standards. Each report carries its own full reference list.</p>
+<ol class="refs">
+<li>NIST. NICE Workforce Framework for Cybersecurity. <a href="https://www.nist.gov/itl/applied-cybersecurity/nice">nist.gov/itl/applied-cybersecurity/nice</a></li>
+<li>NIST SP 800-181 Rev. 1. <a href="https://csrc.nist.gov/publications/detail/sp/800-181/rev-1/final">csrc.nist.gov</a></li>
+<li>NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization (2025). <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final">csrc.nist.gov/pubs/sp/800/88/r2/final</a></li>
+<li>Autopsy. <a href="https://www.autopsy.com/">autopsy.com</a> · The Sleuth Kit. <a href="https://www.sleuthkit.org/">sleuthkit.org</a></li>
+<li>SANS SIFT Workstation. <a href="https://www.sans.org/tools/sift-workstation/">sans.org/tools/sift-workstation</a></li>
+<li>NIST CFReDS Data Leakage Case. <a href="https://cfreds-archive.nist.gov/">cfreds-archive.nist.gov</a></li>
+</ol></div></section>
+
+<footer><div class="wrap">Digital Forensics · Faculty of Artificial Intelligence · Cybersecurity Department. Submitted for instructor Ali Allam.</div></footer>
+</body>
+</html>
